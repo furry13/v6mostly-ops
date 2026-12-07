@@ -681,7 +681,7 @@ In most networks, all hosts on a given subnet receive the same RAs (unless mecha
 <t>
 Some OSes allow the administrator to turn DHCPv4 Option 108 processing on or off.
 In these cases, if the endpoints are managed, per-device rollout may be possible.
-Note that some OSes (such as mobile phone OSes) enable DHCPv4 Option 108 support by default without providing configuration knobs to turn it off.
+Note that some OSes (such as mobile phone OSes) enable DHCPv4 Option 108 support by default without providing configuration knobs to turn it off (see <xref target="appendix"/>).
 Such systems become IPv6-only when Option 108 is activated on the DHCPv4 server side for the given network segment.
 </t>
 <t>
@@ -1237,6 +1237,57 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 
 </references>
 </references>
+
+<section anchor="appendix" numbered="false">
+<name>Appendix. DHCPv4 Option 108 and CLAT Configurability</name>
+<t>
+This table shows how different operating systems allow to configure DHCP Option 108 and CLAT at the time of writing (December 2026).
+It should be noted, these settings can change quickly, meaning this information might become outdated soon.
+</t>
+<table anchor="table_opt108_clat">
+  <name>DHCPv4 Option 108 and CLAT Configurability</name>
+  <thead>
+    <tr>
+      <th align="left">System</th>
+      <th align="left">Option 108 Configurable</th>
+      <th align="left">CLAT Configurable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Android</td>
+      <td>no</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td>iOS</td>
+      <td>no</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td>macOS</td>
+      <td>no</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td>MS Windows</td>
+      <td>no (enabled if CLAT is enabled)</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td>Linux NetworkManager</td>
+      <td>yes</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td>ChromeOS</td>
+      <td>yes</td>
+      <td>no</td>
+    </tr>
+  </tbody>
+</table>
+
+</section>
 
 <section anchor="Acknowledgements" numbered="false">
 <name>Acknowledgements</name>
