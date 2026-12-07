@@ -109,7 +109,7 @@ As a result, a chicken-and-egg problem arises: IPv6-only networks seem impractic
 
       <t>
 To enable a gradual transition from dual-stack to IPv6-only, operators need to identify which devices can function in IPv6-only mode and which cannot.
-This still leaves the challenge of how to provide IPv4 addresses only to devices that can not operate without them.
+This still leaves the challenge of how to provide IPv4 addresses only to devices that cannot operate without them.
 Creating separate network segments for each type of devices introduces complexity and scalability issues - a major hurdle to IPv6-only adoption.
       </t>
 
@@ -273,7 +273,7 @@ Static Access List: Applying a static filter blocking all IPv4 packets to/from t
       </li>
       <li>
         <t>
-Dynamic ACL via Remote Authentication Dial In User Service (RADIUS, <xref target="RFC3580"/>): If 802.1x authentication is in use, RADIUS can provide an ACL blocking all IPv4 traffic.
+Dynamic ACL via Remote Authentication Dial In User Service (RADIUS, <xref target="RFC3580"/>): If 802.1X authentication is in use, RADIUS can provide an ACL blocking all IPv4 traffic.
         </t>
       </li>
     <li>
@@ -375,7 +375,7 @@ This change might impact the client's connectivity to that destination until the
 
 <t>
 In particular, webservers are known to use client IP addresses for various forms of identification, access control, and session tracking.
-Therefore the NAT64 SHOULD be configured so, whenever possible, the same external IPv4 address is assigned to all concurrent sessions originating from the same IPv6 address of an internal host (a configuration often referred to as 'sticky' NAT). REQ-2 of <xref target="RFC4787"/> and <xref target="RFC6888"/> discusses this behaviour in more detail.
+Therefore the NAT64 SHOULD be configured so, whenever possible, the same external IPv4 address is assigned to all concurrent sessions originating from the same IPv6 address of an internal host (a configuration often referred to as 'sticky' NAT). REQ-2 of <xref target="RFC4787"/> and <xref target="RFC6888"/> discusses this behavior in more detail.
 </t>
 </section>
 
@@ -456,7 +456,7 @@ DNSSEC Incompatibility: DNS64, when not performed by the endpoint itself, can in
 </li>
 <li>
 <t>
-Custom Resolvers: Endpoints or applications configured with custom resolvers or running recursive resolvers locally can not benefit from the DNS64 provided by the network.
+Custom Resolvers: Endpoints or applications configured with custom resolvers or running recursive resolvers locally cannot benefit from the DNS64 provided by the network.
 Such systems would need to rely on CLAT or local address synthesis instead (<xref target="customDNS"/> discusses this scenario in more detail).
 </t>
 </li>
@@ -531,7 +531,7 @@ Simplified troubleshooting due to reduced impact of Happy Eyeballs <xref target=
 This may hide network issues or make them intermittent, complicating the troubleshooting.
 In IPv6-mostly networks IPv6-only hosts are much less affected by such an issue.
 Although the Happy Eyeballs algorithm supports falling back to IPv4 even in the case of an IPv6-only network, the delay before switching to IPv4 is so long that the fallback does not happen during regular operations.
-It should be noted, however, that when an IPv6-only host communicates with an IPv4-only destination, the traffic may traverse CLAT or be sent as IPv6 towards the NAT64, as that behaviour is application-dependent.
+It should be noted, however, that when an IPv6-only host communicates with an IPv4-only destination, the traffic may traverse CLAT or be sent as IPv6 towards the NAT64, as that behavior is application-dependent.
 </t>
 </li>
 </ul>
@@ -552,7 +552,7 @@ As the availability of IPv6-enabled resources continues to increase, the volume 
 </t>
 
 <t>
-As discussed in <xref target="p2p"/> coexistence of IPv6-only and IPv4-only hosts on the same link might present challenges for on-link service discovery and on-link peer2peer communications.
+As discussed in <xref target="p2p"/> coexistence of IPv6-only and IPv4-only hosts on the same link might present challenges for on-link service discovery and on-link peer-to-peer communications.
 It might be considered a disadvantage of the IPv6-mostly model for networks where on-link communication between IPv4-only and IPv6-only devices is desirable.
 </t>
 
@@ -657,7 +657,7 @@ Opt-In Phase: Invite tech-savvy early adopters to join an IPv6-mostly network an
 </li>
 <li>
 <t>
-Opt-Out Phase: Incrementally enable PREF64 signalling as well as Option 108. Allow selective disabling for problematic endpoints, in extreme case even by providing a separate network or rolling back IPv6-mostly in that particular subnet.
+Opt-Out Phase: Incrementally enable PREF64 signaling as well as Option 108. Allow selective disabling for problematic endpoints, in extreme case even by providing a separate network or rolling back IPv6-mostly in that particular subnet.
 Requiring users to file a problem report to opt-out provides a mechanism for gaining visibility into user experience on IPv6-mostly network.
 This process facilitates the identification of related issues and expedites issue resolution.
 </t>
@@ -674,10 +674,10 @@ For recurring temporary networks, for instance deployed on regular events such a
 <section anchor="incr">
 <name>Per-Device and Per-Subnet Incremental Rollout</name>
 <t>
-  Limited control over endpoint configuration necessitates a per-subnet rollout, incrementally enabling first PREF64 signalling and then Option 108 processing in DHCPv4.
+  Limited control over endpoint configuration necessitates a per-subnet rollout, incrementally enabling first PREF64 signaling and then Option 108 processing in DHCPv4.
 </t>
 <t>
-In most networks, all hosts on a given subnet receive the same RAs (unless mechanisms like per-client RA <xref target="RFC8273"/> are deployed), so signalling PREF64 via an RA option doesn't allow any per-endpoint opt out mechanism.
+In most networks, all hosts on a given subnet receive the same RAs (unless mechanisms like per-client RA <xref target="RFC8273"/> are deployed), so signaling PREF64 via an RA option doesn't allow any per-endpoint opt out mechanism.
 </t>
 <t>
 Some OSes allow the administrator to turn DHCPv4 Option 108 processing on or off.
@@ -694,7 +694,7 @@ The following rollout approach is RECOMMENDED:
 <ul>
 <li>
 <t>
-Step1: PREF64 signalling. Enable PREF64 option for the router advertisement and/or DNS64 (see above). Especially if DNS64 is used, this might affect behaviour of some devices as the path via NAT64 would get generally preferred over native IPv4 path. Rollback at this stage affects the entire subnet.
+Step1: PREF64 signaling. Enable PREF64 option for the router advertisement and/or DNS64 (see above). Especially if DNS64 is used, this might affect behavior of some devices as the path via NAT64 would get generally preferred over native IPv4 path. Rollback at this stage affects the entire subnet.
 </t>
 </li>
 <li>
@@ -772,7 +772,7 @@ Endpoints connected to a shared link can automatically discover neighboring devi
 <t>
 This problem, however, is limited to networks where client-to-client on-link communications are desired and permitted by security policies.
 For networks where client isolation is enabled (it is often a case for enterprise networks and public Wi-Fi), this issue is not a concern.
-If on-link peer2peer communication is required, the operator needs to ensure all participating devices are either dual-stack or IPv6-only.
+If on-link peer-to-peer communication is required, the operator needs to ensure all participating devices are either dual-stack or IPv6-only.
 </t>
 
 <t>
@@ -885,7 +885,7 @@ CLAT address (in IPv6-mostly/IPv6-only networks)
 <t>
 Endpoints running virtual systems (such as containers, namespaces, etc.) or performing ND Proxy <xref target="RFC4389"/> functions to extend the network connectivity downstream to physycal or virtual systems may have even more addresses. This poses challenges for network infrastructure devices (switches with Source Address Validation Improvement enabled, wireless access points, etc.) that map MAC addresses to IPv6 addresses, often with limits to prevent resource exhaustion or denial-of-service (DoS) attacks.
 When the number of IPv6 addresses per MAC limit is exceeded, infrastructure device behavior varies across implementations, leading to inconsistent connectivity loss and other unexpected behavior: while some systems drop new addresses, others delete older entries, causing previously functional addresses to lose connectivity.
-In all those cases endpoints and applications don't receive explicit signalling about the address becoming unusable.
+In all those cases endpoints and applications don't receive explicit signaling about the address becoming unusable.
 </t>
 
 <t>
@@ -926,7 +926,7 @@ The operator SHOULD ensure that the deployed network infrastructure devices allo
 <section anchor="gulla">
 <name>Host Mobility and Renumbering</name>
 <t>
-Networks employing dynamic VLAN assignment (e.g., based on 802.1x or MAC-based authentication) can cause endpoints to move between VLANs and IPv6 subnets.
+Networks employing dynamic VLAN assignment (e.g., based on 802.1X or MAC-based authentication) can cause endpoints to move between VLANs and IPv6 subnets.
 As client operating systems do not always handle changes in link-layer state (e.g., VLAN changes) correctly, this mobility often leads to inconsistent IP stack behavior on operating systems, resulting in the persistence of old subnet addresses and potential connectivity issues due to incorrect source address selection. 
 
 In such networks, the administrator SHOULD configure the link-local addresses of the first-hop routers (such as link-local addresses assigned to router interfaces or the corresponding Virtual Router Redundancy Protocol (VRRPv3, <xref target="RFC9568"/>) virtual link-local IP address) to be unique within the mobility domain (the set of links the host can move between). For example, if there are two VLANs using subnets 2001:db8:1:a::/64 and 2001:db8:1:b::/64, the administrator might configure the virtual router link-local addresses as 'fe80::2001:db8:1:a' and 'fe80::2001:db8:1:b', respectively.
@@ -943,7 +943,7 @@ As the basic IPv6 header is 20 bytes longer than the IPv4 header, translating fr
 In such a case NAT64 creates IPv6 packets with the Fragment Header (see Section 4 of <xref target="RFC7915"/> for more details).
 As per  <xref target="RFC7915"/>, by default the translator fragments IPv4 packets so that they fit in 1280-byte IPv6 packets. It means that all IPv4 packets larger than 1260 bytes are fragmented (or dropped if the DF bit is set).
 While the translator is expected to send an ICMPv4 "Fragmentation Needed" error message back to the host when dropping such packets (see Section 4.1 of <xref target="RFC7915"/>),
-generating ICMP messages is often rate-limited and, therefore, can not be considered reliable.
+generating ICMP messages is often rate-limited and, therefore, cannot be considered reliable.
 </t>
 <t>
  Administrators SHOULD maximize the path MTU on the IPv6 side (from the translator to IPv6-only hosts) to minimize fragmentation. NAT64 devices SHOULD be configured to use the actual path MTU on the IPv6 side when fragmenting IPv4 packets.
@@ -1012,7 +1012,7 @@ Path MTU Discovery Issues: Potential disruptions in the PMTU discovery process.
 </ul>
 
 <t>
-<xref target="I-D.ietf-v6ops-icmpext-xlat-v6only-source"/> introduces changes in CLAT behaviour to represent and preserve non-synthesized IPv6 addresses when translating ICMPv6 to ICMPv4.
+<xref target="I-D.ietf-v6ops-icmpext-xlat-v6only-source"/> introduces changes in CLAT behavior to represent and preserve non-synthesized IPv6 addresses when translating ICMPv6 to ICMPv4.
 </t>
 </section>
 
@@ -1117,10 +1117,10 @@ so that clients can be warned before connecting to IPv6-mostly networks.
 <name>Security Considerations</name>
 <t>
 The IPv6-mostly deployment scenario inherits security considerations of IPv6 (see <xref target="RFC9099"/>).
-As IPv6-only devices can not fall back to IPv4 if IPv6 connectivity is not available or impacted by a malicious actor, any attack affecting IPv6 connectivity would have much more drastic outcome, compared to dual-stack networks.
+As IPv6-only devices cannot fall back to IPv4 if IPv6 connectivity is not available or impacted by a malicious actor, any attack affecting IPv6 connectivity would have much more drastic outcome, compared to dual-stack networks.
 </t>
 <t>
-By signalling a rogue NAT64 prefix to a host, a malicious actor can:
+By signaling a rogue NAT64 prefix to a host, a malicious actor can:
 </t>
 <ul>
 <li>
