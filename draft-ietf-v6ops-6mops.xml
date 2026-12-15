@@ -523,7 +523,7 @@ While IPv6-mostly deployments do not inherently resolve the IPv4 address exhaust
 </li>
 <li>
 <t>
-Reduced Dependency on DHCPv4: As more devices operate seamlessly in IPv6-only mode, the criticality of DHCPv4 service diminishes significantly. This allows operators to scale down DHCPv4 infrastructure or, in some cases, even operate it with less stringent Service Level Objectives (SLOs), optimizing costs and resource allocation.
+Reduced Dependency on DHCPv4: As more devices operate seamlessly in IPv6-only mode, the criticality of DHCPv4 service diminishes significantly. This allows operators to scale down DHCPv4 infrastructure or, in some cases, even operate it with less stringent Service Level Objectives, optimizing costs and resource allocation.
 </t>
 </li>
 <li>
@@ -543,7 +543,7 @@ However, it is important to recognize that most IPv4-only or dual-stack networks
 For these networks, transitioning to an IPv6-mostly architecture would simply require enabling NAT64 function on existing NAT44 devices.
 </t>
 <t>
-In a dual-stack network using private IPv4 addresses, flows originating from IPv6-only-capable endpoints to IPv4-only external destinations are usually translated by a NAT44 function.
+In a dual-stack network using private <xref target="RFC1918"/> or shared <xref target="RFC6598"/> IPv4 addresses, flows originating from IPv6-only-capable endpoints to IPv4-only external destinations are usually translated by a NAT44 function.
 Within an IPv6-mostly environment, this role is fulfilled by NAT64.
 Consequently, the overall load on the NAT infrastructure remains effectively unchanged, with NAT64 essentially replacing NAT44 for a subset of traffic flows.
 </t>
@@ -1242,7 +1242,7 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <section anchor="appendix" numbered="false">
 <name>Appendix. DHCPv4 Option 108 and CLAT Configurability</name>
 <t>
-This table shows how different operating systems allow to configure DHCP Option 108 and CLAT at the time of writing (December 2026).
+This table shows how different operating systems supporting both DHCP Option 108 and CLAT allow to configure them at the time of writing (December 2026).
 It should be noted, these settings can change quickly, meaning this information might become outdated soon.
 </t>
 <table anchor="table_opt108_clat">
