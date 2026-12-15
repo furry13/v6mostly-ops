@@ -452,7 +452,7 @@ However, using DNS64 has a number of drawbacks, such as:
 <ul>
 <li>
   <t>
-DNSSEC Incompatibility: DNS64, when not performed by the endpoint itself, can interfere with DNSSEC validation.
+DNSSEC Incompatibility: DNS64, when not performed by the validating resolver itself, can interfere with DNSSEC validation.
   </t>
 </li>
 <li>
