@@ -248,7 +248,7 @@ As discussed in Section 4 of <xref target="RFC8925"/>, declaring an endpoint (or
 Examples include but are not limited to:
     </t>
     <ul>
-      <li>An endpoint running only applications that are capable of utilizing IPv6 sockets, and communicating only with a limited set of destinations, all of which are reachable over IPv6. This case might not even require NAT64, as IPv6-only endpoints do not need to reach IPv4-only resources.</li>
+      <li>An endpoint running only applications that are capable of utilizing IPv6 sockets, and communicating only with destinations that are reachable over IPv6. Those endpoints do not even need NAT64, as they do not need to reach IPv4-only resources.</li>
       <li>An endpoint running only applications that are capable of utilizing IPv6 sockets, and employing NAT64 for accessing IPv4 resources.</li>
       <li>An endpoint implementing CLAT to provide IPv4 connectivity for the legacy applications (ones not capable of utilizing IPv6 sockets).</li>
     </ul>
