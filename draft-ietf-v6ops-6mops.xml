@@ -753,7 +753,9 @@ Fragment Header (Section 4.5 of <xref target="RFC8200"/>). Blocking packets with
 </li>
 <li>
 <t>
-ESP Header, which is used for IPsec traffic, such as VPN and Wi-Fi Calling, unless establishing IPsec tunnels is not desirable.
+ESP Header, which is used for IPv6 IPsec traffic, such as VPN and Wi-Fi Calling, unless establishing IPsec tunnels is not desirable.
+It should be noted that ESP header is used for IPv6 IPsec traffic between IPv6-enabled devices.
+If IPv6-only client establishes an IPsec session to an IPv4-only server, then the client needs to send traffic via CLAT, and NAT-Traversal <xref target="RFC3948"/> with UDP encapsulation will be used.
 </t>
 </li>
 </ul>
@@ -782,8 +784,9 @@ Nevertheless, these mechanisms may not always be suitable or viable for enterpri
 </t>
 
 <t>
-Additionally, certain protocols are known to be incompatible with NAT, either failing to function entirely or exhibiting unreliable behavior.
-Such protocols include, but are not limited to, SCTP <xref target="RFC9260"/> and multicast.
+Additionally, certain protocols are known to be incompatible with NAT or NAT is not defined for those protocols.
+Such protocols  either fail to function entirely or exhibit unreliable behavior.
+Examples include, but are not limited to, SCTP <xref target="RFC9260"/>, Datagram Congestion Control Protocol (DCCP), IPsec without UDP encapsulation <xref target="RFC3948"/>  and multicast.
 If these protocols must operate between IPv4-only and IPv6-only endpoints, an IPv6-mostly approach may not be deployable until all IPv4-only endpoints are upgraded to dual-stack.
 </t>
 
@@ -1203,6 +1206,7 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <name>Informative References</name>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.3022.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.3580.xml"/>
+<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.3948.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.4389.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.4787.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.4890.xml"/>
