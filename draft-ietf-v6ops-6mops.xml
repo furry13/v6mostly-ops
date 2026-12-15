@@ -544,7 +544,7 @@ For these networks, transitioning to an IPv6-mostly architecture would simply re
 <t>
 In a dual-stack network using private <xref target="RFC1918"/> or shared <xref target="RFC6598"/> IPv4 addresses, flows originating from IPv6-only-capable endpoints to IPv4-only external destinations are usually translated by a NAT44 function.
 Within an IPv6-mostly environment, this role is fulfilled by NAT64.
-Consequently, the overall load on the NAT infrastructure remains effectively unchanged in most cases, with NAT64 essentially replacing NAT44 for a subset of traffic flows.
+Consequently, the overall load on the NAT infrastructure as a whole remains effectively unchanged in most cases, with NAT64 essentially replacing NAT44 for a subset of traffic flows.
 (The actual performance impact of enabling NAT64 is implementation-dependent; there have been reports of suboptimal NAT64 implementations causing noticeable performance degradation. Operators should verify the behavior and performance characteristics of their NAT infrastructure.)
 </t>
 <t>
@@ -942,7 +942,7 @@ In such networks, the administrator SHOULD configure the link-local addresses of
 <t>
 As the basic IPv6 header is 20 bytes longer than the IPv4 header, translating from IPv4 to IPv6 can result in packets exceeding the path MTU on the IPv6 side.
 In such a case NAT64 creates IPv6 packets with the Fragment Header (see Section 4 of <xref target="RFC7915"/> for more details).
-As per  <xref target="RFC7915"/>, by default the translator fragments IPv4 packets so that they fit in 1280-byte IPv6 packets. It means that all IPv4 packets larger than 1260 bytes are fragmented (or dropped if the DF bit is set).
+As per  <xref target="RFC7915"/>, if the IPv4 sender does not set the DF bit, by default the translator fragments IPv4 packets so that they fit in 1280-byte IPv6 packets. It means that all IPv4 packets larger than 1260 bytes without the DF bit set are fragmented (or dropped if the DF bit is set).
 While the translator is expected to send an ICMPv4 "Fragmentation Needed" error message back to the host when dropping such packets (see Section 4.1 of <xref target="RFC7915"/>),
 generating ICMP messages is often rate-limited and, therefore, cannot be considered reliable.
 </t>
