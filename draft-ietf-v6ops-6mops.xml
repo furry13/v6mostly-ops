@@ -115,7 +115,7 @@ Creating separate network segments for each type of devices introduces complexit
 
       <t>
 A more desirable approach is to deploy an "IPv6-mostly" network that provides IPv4 addresses on demand only to devices that require IPv4 to operate correctly.
-This allows IPv6-capable devices to remain IPv6-only while the network is seamlessly supplying IPv4 addresses (and connectivity) to those that require it.
+This allows IPv6-capable devices to remain IPv6-only while the network is seamlessly supplying IPv4 addresses (and connectivity) to those that require it (<xref target="capable"/> discusses IPv6-only-capable endpoints and running legacy IPv4-only applications on such endpoints in more detail).
 An IPv6-mostly network allows endpoints to operate at the highest level of their network stack evolution, on demand, while still allowing for legacy IPv4 compatibility. 
 
       </t>
@@ -502,7 +502,7 @@ For that reason, administrators might find it beneficial to run DNS64 even if it
 <name>Solution Analysis</name>
 
 <section anchor="vsds">
-<name>IPv6-only Compared to Dual-Stack</name>
+<name>IPv6-Mostly Compared to Dual-Stack</name>
 <t>
 IPv6-mostly networks offer significant advantages over conventional dual-stack models where endpoints have both IPv4 and IPv6 addresses:
 </t>
@@ -606,12 +606,12 @@ only when devices don't advertise IPv6-only capability (DHCPv4 Option 108).
 </li>
 <li>
 <t>
-Improved Problem Visibility: User-selected fallback to dual-stack networks can mask issues with IPv6-only operation, hindering problem reporting and resolution. IPv6-mostly forces users to work through any issues, improving identification and enabling fixes for a smoother long-term transition.
+Improved Problem Visibility: User-selected fallback to dual-stack networks can mask issues with IPv6-only operation, hindering problem reporting and resolution. IPv6-mostly forces users to work through any issues, improving identification and enabling fixes for a smoother long-term transition. See <xref target="vis"/> for more detail on this topic.
 </t>
 </li>
 <li>
 <t>
-Flexible, Incremental Transition: IPv6-mostly allows for gradual migration on a per-segment or even on per-device basis (see <xref target="incr"/> for more details). Devices become IPv6-only only when deemed fully compatible with that mode.
+Flexible, Incremental Transition: IPv6-mostly allows for gradual migration on a per-segment or even on per-device basis (see <xref target="incr"/> for more detail). Devices become IPv6-only only when deemed fully compatible with that mode.
 </t>
 </li>
 </ul>
@@ -693,7 +693,7 @@ The following rollout approach is RECOMMENDED:
 <ul>
 <li>
 <t>
-Step1: PREF64 signaling. Enable PREF64 option for the router advertisement and/or DNS64 (see above). Especially if DNS64 is used, this might affect behavior of some devices as the path via NAT64 would get generally preferred over the native IPv4 path. Rollback at this stage affects the entire subnet.
+Step1: PREF64 signaling. Enable RA PREF64 option, and/or DNS64 (see above). Especially if DNS64 is used, this might affect behavior of some devices as the path via NAT64 would get generally preferred over the native IPv4 path. Rollback at this stage affects the entire subnet.
 </t>
 </li>
 <li>
@@ -732,7 +732,7 @@ Administrators are advised to monitor this load and adjust the Option 108 value 
 <section anchor="slaac">
 <name>Address Assignment Policy</name>
 <t>
-As outlined in Section 6.3 of <xref target="RFC6877"/>, CLAT requires either a dedicated IPv6 prefix or, if unavailable, a dedicated IPv6 address. At the time of this writing, all implementations use SLAAC for CLAT address acquisition. Therefore, to enable CLAT functionality within IPv6-mostly network segments, first-hop routers MUST be configured to advertise a Prefix Information Option (PIO, <xref target="RFC4861"/>) containing a globally routable SLAAC-suitable prefix with the 'Autonomous Address-Configuration' (A) flag set to one.
+As outlined in Section 6.3 of <xref target="RFC6877"/>, CLAT requires either a dedicated IPv6 prefix or, if unavailable, a dedicated IPv6 address. At the time of this writing, all known implementations use SLAAC for CLAT address acquisition. Therefore, to enable CLAT functionality within IPv6-mostly network segments, first-hop routers MUST be configured to advertise a Prefix Information Option (PIO, <xref target="RFC4861"/>) containing a globally routable SLAAC-suitable prefix with the 'Autonomous Address-Configuration' (A) flag set to one.
 </t>
 </section>
 
@@ -776,7 +776,7 @@ If on-link peer-to-peer communication is required, the operator needs to ensure 
 
 <t>
 In scenarios where endpoints are connected to different links, IPv6-only endpoints can initiate communication with IPv4-only endpoints via NAT64, as described in <xref target="nat64"/>.
-However, IPv4-only endpoints cannot initiate connections to IPv6-only ones. If such a communication scenario is required, the operator can consider establishing an Explicit Address Mapping (EAM) for NAT64, or utilizing the mechanisms defined in <xref target="RFC7756"/> and <xref target="RFC7756"/>.
+However, IPv4-only endpoints cannot initiate connections to IPv6-only ones. If such a communication scenario is required, the operator can consider establishing an Explicit Address Mapping (EAM) for NAT64, or utilizing the mechanisms defined in <xref target="RFC7755"/> and <xref target="RFC7756"/>.
 Nevertheless, these mechanisms may not always be suitable or viable for enterprise and public Wi-Fi environments. Consequently, operators must carefully evaluate their specific peer-to-peer communication requirements to determine whether an IPv6-mostly network architecture can be successfully deployed before all endpoints are capable of communicating over IPv6.
 </t>
 
@@ -1134,7 +1134,7 @@ implement on-path attacks by intercepting traffic to the rogue prefix.
 <t>
 To counteract this attack vector, the operator SHOULD configure  the first-hop routers to include PREF64 information in Router Advertisements as per <xref target="RFC8781"/> and ensure that Layer 2 security measures such as RA-Guard (<xref target="RFC6105"/>) are in place.
 Section 7 of <xref target="RFC8781"/> discusses this topic in more detail.
-Additionally, <xref target="I-D.ietf-v6ops-claton"/> discusses security implications of enabling CLAT if native IPv4 connectivity is available and recommends disabling CLAT in that case.
+Additionally, <xref target="I-D.ietf-v6ops-claton"/> discusses security implications of enabling CLAT if native IPv4 connectivity is available and recommends disabling CLAT in that case (this scenario may arise if a CLAT-enabled device doesn't support Option 108 and is connected to an IPv6-mostly network).
 </t>
 <t>
 Security considerations of using DHCPv4 Option 108 are documented in Section 6 of <xref target="RFC8925"/>.
@@ -1292,7 +1292,7 @@ It should be noted, these settings can change quickly, meaning this information 
 <section anchor="Acknowledgements" numbered="false">
 <name>Acknowledgements</name>
 <t>
-Thanks to Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
+Thanks to Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
 </t>
 </section>
 
