@@ -952,10 +952,10 @@ generating ICMP messages is often rate-limited and, therefore, cannot be conside
 
 <t>
 Another common case of IPv6 fragmentation is the use of protocols like DNS and RADIUS, where the server response needs to be sent as a single UDP datagram. 
-Network security policies MUST allow IPv6 fragments for permitted UDP traffic (e.g., DNS or RADIUS) where single-datagram responses are required. Allowing IPv6 fragments for permitted TCP traffic is RECOMMENDED unless the network infrastructure reliably performs TCP Maximum Segment Size (MSS) clamping (rewriting the advertised MSS value by an intermediate node).
+Network security policies SHOULD allow IPv6 fragments for permitted UDP traffic (e.g., DNS or RADIUS) where single-datagram responses are required. Allowing IPv6 fragments for permitted TCP traffic is RECOMMENDED unless the network infrastructure reliably performs TCP Maximum Segment Size (MSS) clamping (rewriting the advertised MSS value by an intermediate node).
 </t>
 <t>
-To ensure reliable Path MTU Discovery (PMTUD, <xref target="RFC8201"/>), Section 4.3.1 of <xref target="RFC4890"/> requires that network security policies MUST permit the passage of ICMPv6 Type 2 (Packet Too Big, <xref target="RFC4443"/>) messages to and from all IPv6-enabled devices. 
+To ensure reliable Path MTU Discovery (PMTUD, <xref target="RFC8201"/>), Section 6.5 of <xref target="RFC8900"/> requires that network security policies MUST NOT filter legitimate ICMPv6 Type 2 (Packet Too Big, <xref target="RFC4443"/>) messages to and from all IPv6-enabled devices. 
 This recommendation is fundamentally no different from the established practice in IPv4 networks, where ICMP Type 3 Code 4 (Fragmentation Needed and DF set) messages are essential for PMTUD. 
 </t>
 
