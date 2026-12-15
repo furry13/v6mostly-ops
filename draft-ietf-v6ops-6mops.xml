@@ -531,8 +531,7 @@ Reduced Dependency on DHCPv4: As more devices operate seamlessly in IPv6-only mo
 Simplified troubleshooting due to reduced impact of Happy Eyeballs <xref target="RFC8305"/>: when both the client and the server are dual-stack, communication can happen either over IPv6 or over IPv4, and the protocol choice can change over time.
 This may hide network issues or make them intermittent, complicating troubleshooting.
 In IPv6-mostly networks, IPv6-only hosts are much less affected by such an issue.
-Although the Happy Eyeballs algorithm supports falling back to IPv4 even in the case of an IPv6-only network, the delay before switching to IPv4 is so long that the fallback does not happen during regular operations.
-It should be noted, however, that when an IPv6-only host communicates with an IPv4-only destination, the traffic may traverse CLAT or be sent as IPv6 towards the NAT64, as that behavior is application-dependent.
+It should be noted, however, that when an IPv6-only host communicates with an IPv4-only destination, the traffic may traverse CLAT or be sent as IPv6 towards the NAT64 bypassing CLAT, as that behavior is application-dependent.
 </t>
 </li>
 </ul>
