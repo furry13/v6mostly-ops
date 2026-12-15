@@ -93,7 +93,7 @@ IPv6-only networks, where endpoints are not assigned IPv4 addresses, and access 
       <t>
 The core problem driving IPv6 adoption is IPv4 address exhaustion.
 While this exhaustion is often assumed to affect only globally routable public address space, large networks utilizing private <xref target="RFC1918"/> space (such as large enterprise networks) increasingly face private address space exhaustion as well.
-Dual-stack networks do not address this fundamental issue, as they still require the same amount of IPv4 addresses as IPv4-only networks.
+Dual-stack networks do not address this fundamental issue, as they still require the same number of IPv4 addresses as IPv4-only networks.
 Even worse, the dual-stack approach has been demonstrated to be a long-term crutch, frequently masking problems that would otherwise be exposed and remedied as normal operational workflows.
 </t>
 <t>
@@ -187,7 +187,7 @@ PREF64 (or NAT64 prefix): An IPv6 prefix used for IPv6 address synthesis <xref t
   <section anchor="overview">
     <name>Solution Overview</name>
     <t>
-In a nutshell, an IPv6-mostly network is very similar to a dual-stack one with two additional key elements:
+Overall, an IPv6-mostly network is very similar to a dual-stack one with two additional key elements:
     </t>
     <ul>
       <li>
@@ -258,7 +258,7 @@ Examples include but are not limited to:
     <name>IPv6-only and IPv4-enabled Endpoints Coexistence</name>
     <t>
 One effective way to restrict IPv4 addresses solely to devices that require them is to enable support for the IPv6-only Preferred Option for DHCPv4 (Option 108, <xref target="RFC8925"/>) on the network's DHCPv4 infrastructure.
-As many modern IPv6-only capable devices support Option 108 in their DHCPv4 clients, enabling Option 108 on the server side would allow those devices to cease requesting IPv4 addresses.
+As many modern IPv6-only-capable devices support Option 108 in their DHCPv4 clients, enabling Option 108 on the server side would allow those devices to cease requesting IPv4 addresses.
     </t>
     <t>
 Certain endpoints, such as resource-constrained embedded systems, may operate in IPv6-only mode without specific adjustments, but often lack Option 108 support. In this case  administrators may need alternative methods to prevent IPv4 address assignment.
@@ -472,7 +472,7 @@ Existence of such applications is the main reason why transition to IPv6-only mu
 Those concerns make DNS64 a suboptimal and undesirable solution long-term.
 To eliminate the needs for DNS64, the network can signal PREF64 to endpoints (see <xref target="pref64"/>), and the endpoints need to use the obtained PREF64 for performing local address synthesis and for CLAT.
 It should be noted that not every application can benefit from local synthesis performed by the OS, as it would require the application to use DNS (not IPv4 address literals).
-Therefore DNS64 is only required in order to support the following cases:
+Therefore, DNS64 is only required in order to support the following cases:
 </t>
 <ul>
 <li>
@@ -563,7 +563,7 @@ It might be considered a disadvantage of the IPv6-mostly model for networks wher
 In IPv6-mostly networks, IPv4 addresses are assigned exclusively to endpoints that require them for operation.
 This approach reduces IPv4 address utilization within network segments compared to conventional dual-stack deployments.
 The proportion of devices operating in IPv6-only mode - and the resulting decrease in IPv4 consumption - is dependent on the specific endpoint footprint and may vary across different network environments.
-Furthermore, the number of devices requiring IPv4 is expected to decrease over time as more OSes implement support for CLAT, PREF64 discovery in RAs, and DHCPv4 option 108.
+Furthermore, the number of devices requiring IPv4 is expected to decrease over time as more operating systems implement support for CLAT, PREF64 discovery in RAs, and DHCPv4 option 108.
 </t>
 
 <t>
@@ -601,7 +601,7 @@ Operational Simplicity: Managing one network segment for all clients (regardless
 </li>
 <li>
 <t>
-Optimized IPv4 address Consumption: User-selected dual-stack networks often lead to unnecessary IPv4 use, as users often connect IPv6-only capable devices to a dual-stack network. An IPv6-mostly network allocates IPv4 addresses 
+Optimized IPv4 address Consumption: User-selected dual-stack networks often lead to unnecessary IPv4 use, as users often connect IPv6-only-capable devices to a dual-stack network. An IPv6-mostly network allocates IPv4 addresses 
 only when devices don't advertise IPv6-only capability (DHCPv4 Option 108).
 </t>
 </li>
@@ -680,9 +680,9 @@ For recurring temporary networks, for instance deployed on regular events such a
 In most networks, all hosts on a given subnet receive the same RAs (unless mechanisms like per-client RA <xref target="RFC8273"/> are deployed), so signaling PREF64 via an RA option doesn't allow any per-endpoint opt out mechanism.
 </t>
 <t>
-Some OSes allow the administrator to turn DHCPv4 Option 108 processing on or off.
+Some operating systems allow the administrator to turn DHCPv4 Option 108 processing on or off.
 In these cases, if the endpoints are managed, per-device rollout may be possible.
-Note that some OSes (such as mobile phone OSes) enable DHCPv4 Option 108 support by default without providing configuration knobs to turn it off (see <xref target="appendix"/>).
+Note that some operating systems (such as mobile phone ones) enable DHCPv4 Option 108 support by default without providing configuration knobs to turn it off (see <xref target="appendix"/>).
 Such systems become IPv6-only when Option 108 is activated on the DHCPv4 server side for the given network segment.
 </t>
 <t>
@@ -699,7 +699,7 @@ Step1: PREF64 signaling. Enable RA PREF64 option, and/or DNS64 (see above). Espe
 </li>
 <li>
 <t>
-Step2: DHCPv4 Server-Side Activation. Enable Option 108 processing. Some OSes automatically switch to IPv6-only. Rollback at this stage affects the entire subnet.
+Step2: DHCPv4 Server-Side Activation. Enable Option 108 processing. Some operating systems automatically switch to IPv6-only. Rollback at this stage affects the entire subnet.
 </t>
 </li>
 <li>
@@ -718,7 +718,7 @@ Rollback Approach
 
 For quick rollback, the operator should start with a minimal Option 108 value (300 seconds, Section 3.4 of <xref target="RFC8925"/>) and possibly increase this value as the IPv6-mostly network proves reliable, reducing the likelihood of full-scale rollback.
 In most deployments, the load on DHCPv4 infrastructure caused by each endpoint restarting the DHCPv4 handshake every 300 seconds would be negligible.
-However, as the number of IPv6-only capable clients in the network increases, the initial value of 300 seconds may become too low: even if each IPv6-only capable client sends only one DHCPDISCOVER every 300 seconds, the collective traffic can still create a substantial load on the DHCPv4 infrastructure. 
+However, as the number of IPv6-only-capable clients in the network increases, the initial value of 300 seconds may become too low: even if each IPv6-only-capable client sends only one DHCPDISCOVER every 300 seconds, the collective traffic can still create a substantial load on the DHCPv4 infrastructure. 
 Administrators are advised to monitor this load and adjust the Option 108 value as necessary.
 </t>
 </section>
@@ -740,7 +740,7 @@ As outlined in Section 6.3 of <xref target="RFC6877"/>, CLAT requires either a d
 <section anchor="eh">
 <name>Extension Headers</name>
 <t>
-IPv6 extension headers are often neglected or even explicitly prohibited by security policies in dual-stack networks. The issues caused by blocking extension headers might be masked by the presence of Happy Eyeballs but become highly visible when there is no IPv4 to fallback to.
+IPv6 extension headers are often neglected or even explicitly prohibited by security policies in dual-stack networks. The issues caused by blocking extension headers might be masked by the presence of Happy Eyeballs but become highly visible when there is no IPv4 to fall back to.
 </t>
 <t>
 The network security policy SHOULD permit at least the following extension headers:
@@ -1060,7 +1060,7 @@ VPN profile.</t></li>
 <li><t>Suppressing AAAA responses or otherwise causing name resolution to
 return only IPv4 addresses while the IPv6 interface and underlying
 connectivity remain fully functional. This suppression can occur at
-different layers: the VPN may configure the OS name resolution stack
+different layers: the VPN may configure the operating system name resolution stack
 to omit AAAA queries entirely, or may intercept name resolution results
 and strip AF_INET6 results before returning them to applications -- in
 some cases even when the DNS server itself is IPv6-capable and would
@@ -1246,7 +1246,7 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <section anchor="appendix" numbered="false">
 <name>Appendix. DHCPv4 Option 108 and CLAT Configurability</name>
 <t>
-This table shows how different operating systems supporting both DHCP Option 108 and CLAT allow to configure them at the time of writing (December 2026).
+This table shows how different operating systems supporting both DHCP Option 108 and CLAT allow configuring them at the time of writing (December 2026).
 It should be noted, these settings can change quickly, meaning this information might become outdated soon.
 </t>
 <table anchor="table_opt108_clat">
