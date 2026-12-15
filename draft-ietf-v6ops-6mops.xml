@@ -1056,7 +1056,7 @@ remediation differ across the problem space. The following list is not exhaustiv
 </t>
 <ul>
 <li><t>Disabling the IPv6 protocol stack on the host entirely as part of the
-VPN profile, as described above.</t></li>
+VPN profile.</t></li>
 <li><t>Suppressing AAAA responses or otherwise causing name resolution to
 return only IPv4 addresses while the IPv6 interface and underlying
 connectivity remain fully functional. This suppression can occur at
