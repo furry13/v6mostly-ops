@@ -341,6 +341,7 @@ The network architecture also influences the decision to deploy dedicated device
 NAT44, for instance, is typically implemented at the network perimeter (Internet edge). 
 However, if internal services are not fully IPv6-enabled, NAT64 is required for IPv6-only endpoints to access both internal and external IPv4 destinations.
 In such a case it might be beneficial to deploy NAT64 functions closer to the endpoints, instead of the network Internet edge, in order to simplify routing and firewall rules, as well as reduce latency.      
+Where NAT64 functions are deployed at more than one place in the network, the routing of the NAT64 prefix (or of more-specific  subprefixes of it (Section 5 of <xref target="RFC8781"/>) and of each NAT64 IPv4 address pool needs to ensure that all packets of a flow, in both directions, traverse the same translator (Section 1.3of <xref target="RFC7915"/>).
 </t>
 
 <section>
@@ -431,7 +432,7 @@ Option 108 without CLAT MAY be enabled if the administrator aims to identify IPv
     <name>Signalling NAT64 Prefix to Hosts</name>
     <t>
 Hosts running 464XLAT, translating IPv4 address literal to IPv6 literals (Section 7.1 of <xref target="RFC8305"/>) or performing local DNS64 functions need to discover the NAT64 prefix.
-The operators SHOULD configure the first-hop routers to include PREF64 information in Router Advertisements per <xref target="RFC8781"/> even if the network provides DNS64 (so hosts can use DNS64-based prefix discovery, <xref target="RFC7050"/>).
+The operators SHOULD configure the first-hop routers to include PREF64 information in Router Advertisements per <xref target="RFC8781"/> even if the network also provides DNS64 for hosts can only use DNS64-based prefix discovery, <xref target="RFC7050"/>.
 
 <xref target="RFC9872"/> discusses this recommendation in more detail.
 
@@ -1297,7 +1298,7 @@ It should be noted, these settings can change quickly, meaning this information 
 <section anchor="Acknowledgements" numbered="false">
 <name>Acknowledgements</name>
 <t>
-Thanks to Mike Bishop, Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
+Thanks to Mike Bishop, Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Ketan Talaulikar, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
 </t>
 </section>
 
