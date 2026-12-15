@@ -13,10 +13,10 @@
 <!-- If further character entities are required then they should be added to the DOCTYPE above.
      Use of an external entity file is not recommended. -->
 
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="info" docName="draft-ietf-v6ops-6mops-14" ipr="trust200902" obsoletes="" submissionType="IETF" xml:lang="en" version="3">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="info" docName="draft-ietf-v6ops-6mops-15" ipr="trust200902" obsoletes="" submissionType="IETF" xml:lang="en" version="3">
   <front>
     <title abbrev="6mops">IPv6-mostly Networks: Deployment and Operations Considerations</title>
-    <seriesInfo name="Internet-Draft" value="draft-ietf-v6ops-6mops-14"/>
+    <seriesInfo name="Internet-Draft" value="draft-ietf-v6ops-6mops-15"/>
     <author fullname="Nick Buraglio" initials="N" surname="Buraglio">
       <organization>Energy Sciences Network</organization>
       <address>
@@ -87,12 +87,13 @@ This document discusses the requirements, recommendations, and challenges associ
       <name>Introduction</name>
       <t>
 Most network operators initially deploy IPv6 alongside their existing IPv4 infrastructure, as the dual-stack approach is seen as a necessary transition phase, allowing operators to gain experience with IPv6 while minimizing disruption.
-IPv6-only networks, where endpoints are not assigned IPv4 addresses and access to IPv4 destinations is provided via some form of address family translation (such as NAT64 <xref target="I-D.ietf-v6ops-rfc6146-bis"/>) remain uncommon outside of the mobile operators.
+IPv6-only networks, where endpoints are not assigned IPv4 addresses, and access to IPv4 destinations is provided via some form of address family translation (such as NAT64 <xref target="I-D.ietf-v6ops-rfc6146-bis"/>) remain uncommon outside of the mobile operators.
       </t>
 
       <t>
-However, dual-stack networks do not address the core problem driving IPv6 adoption: IPv4 address exhaustion.
-Such networks still require the same amount of IPv4 addresses as IPv4-only networks.
+The core problem driving IPv6 adoption is IPv4 address exhaustion.
+While this exhaustion is often assumed to affect only globally routable public address space, large networks utilizing private <xref target="RFC1918"/> space (such as large enterprise networks) increasingly face private address space exhaustion as well.
+Dual-stack networks do not address this fundamental issue, as they still require the same amount of IPv4 addresses as IPv4-only networks.
 Even worse, the dual-stack approach has been demonstrated to be a long-term crutch, frequently masking problems that would otherwise be exposed and remedied as normal operational workflows.
 </t>
 <t>
@@ -1292,7 +1293,7 @@ It should be noted, these settings can change quickly, meaning this information 
 <section anchor="Acknowledgements" numbered="false">
 <name>Acknowledgements</name>
 <t>
-Thanks to Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
+Thanks to Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
 </t>
 </section>
 
