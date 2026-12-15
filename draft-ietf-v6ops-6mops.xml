@@ -13,10 +13,10 @@
 <!-- If further character entities are required then they should be added to the DOCTYPE above.
      Use of an external entity file is not recommended. -->
 
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="info" docName="draft-ietf-v6ops-6mops-14" ipr="trust200902" obsoletes="" submissionType="IETF" xml:lang="en" version="3">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="info" docName="draft-ietf-v6ops-6mops-15" ipr="trust200902" obsoletes="" submissionType="IETF" xml:lang="en" version="3">
   <front>
     <title abbrev="6mops">IPv6-mostly Networks: Deployment and Operations Considerations</title>
-    <seriesInfo name="Internet-Draft" value="draft-ietf-v6ops-6mops-14"/>
+    <seriesInfo name="Internet-Draft" value="draft-ietf-v6ops-6mops-15"/>
     <author fullname="Nick Buraglio" initials="N" surname="Buraglio">
       <organization>Energy Sciences Network</organization>
       <address>
@@ -87,12 +87,13 @@ This document discusses the requirements, recommendations, and challenges associ
       <name>Introduction</name>
       <t>
 Most network operators initially deploy IPv6 alongside their existing IPv4 infrastructure, as the dual-stack approach is seen as a necessary transition phase, allowing operators to gain experience with IPv6 while minimizing disruption.
-IPv6-only networks, where endpoints are not assigned IPv4 addresses and access to IPv4 destinations is provided via some form of address family translation (such as NAT64 <xref target="I-D.ietf-v6ops-rfc6146-bis"/>) remain uncommon outside of the mobile operators.
+IPv6-only networks, where endpoints are not assigned IPv4 addresses, and access to IPv4 destinations is provided via some form of address family translation (such as NAT64 <xref target="I-D.ietf-v6ops-rfc6146-bis"/>) remain uncommon outside of the mobile operators.
       </t>
 
       <t>
-However, dual-stack networks do not address the core problem driving IPv6 adoption: IPv4 address exhaustion.
-Such networks still require the same amount of IPv4 addresses as IPv4-only networks.
+The core problem driving IPv6 adoption is IPv4 address exhaustion.
+While this exhaustion is often assumed to affect only globally routable public address space, large networks utilizing private <xref target="RFC1918"/> space (such as large enterprise networks) increasingly face private address space exhaustion as well.
+Dual-stack networks do not address this fundamental issue, as they still require the same amount of IPv4 addresses as IPv4-only networks.
 Even worse, the dual-stack approach has been demonstrated to be a long-term crutch, frequently masking problems that would otherwise be exposed and remedied as normal operational workflows.
 </t>
 <t>
@@ -247,7 +248,7 @@ As discussed in Section 4 of <xref target="RFC8925"/>, declaring an endpoint (or
 Examples include but are not limited to:
     </t>
     <ul>
-      <li>An endpoint running only applications that are capable of utilizing IPv6 sockets, and communicating only with a limited set of destinations, all of which are reachable over IPv6. This case might not even require NAT64, as IPv6-only endpoints do not need to reach IPv4-only resources.</li>
+      <li>An endpoint running only applications that are capable of utilizing IPv6 sockets, and communicating only with destinations that are reachable over IPv6. Those endpoints do not even need NAT64, as they do not need to reach IPv4-only resources.</li>
       <li>An endpoint running only applications that are capable of utilizing IPv6 sockets, and employing NAT64 for accessing IPv4 resources.</li>
       <li>An endpoint implementing CLAT to provide IPv4 connectivity for the legacy applications (ones not capable of utilizing IPv6 sockets).</li>
     </ul>
@@ -278,7 +279,7 @@ Dynamic Access Control List (ACL) via Remote Authentication Dial In User Service
       </li>
     <li>
       <t>
-Filtering the IPv4 EtherType (0x0800): Some hardware platforms may allow for low level filtering of EtherType 0x0800 preventing IPv4 from passing into or out of a given switchport. 
+Filtering the IPv4 EtherType (0x0800): Some hardware platforms may allow for low level filtering of EtherType 0x0800 preventing IPv4 from passing into or out of a given switchport. To reduce unnessesary ARP traffic, filtering the IPv4 EtherType can be combined with filtering the ARP EtherType (0x0806).
       </t>
     </li>
   </ul>
@@ -325,7 +326,7 @@ Management Integration: Integration of NAT64 device support within network manag
 </li>
 <li>
 <t>
-Capacity planning complexity: When deploying separate devices for NAT64, the operator needs to forecast how many sessions will move from NAT44 to NAT64 during the IPv6-mostly migration. The operator needs also predict how many sessions each type of NAT will handle in the near future. If the NAT64 and NAT44 devices are combined, the NAT devices only need to be scaled to the total number of sessions going to IPv4-only destinations.
+Capacity planning complexity: When deploying separate devices for NAT64, the operator needs to forecast how many sessions will move from NAT44 to NAT64 during the IPv6-mostly transition. The operator needs also predict how many sessions each type of NAT will handle in the near future. If the NAT64 and NAT44 devices are combined, the NAT devices only need to be scaled to the total number of sessions going to IPv4-only destinations.
 </t>
 </li>
 <li>
@@ -451,7 +452,7 @@ However, using DNS64 has a number of drawbacks, such as:
 <ul>
 <li>
   <t>
-DNSSEC Incompatibility: DNS64, when not performed by the endpoint itself, can interfere with DNSSEC validation.
+DNSSEC Incompatibility: DNS64, when not performed by the validating resolver itself, can interfere with DNSSEC validation.
   </t>
 </li>
 <li>
@@ -489,7 +490,7 @@ IPv6-only devices without CLAT (unless those endpoints are guaranteed never to n
 <t>
   On the other hand, using DNS64 bypasses CLAT for IPv6-capable applications communicating with IPv4-only destinations, making the communication slightly more efficient.
 Additionally, it encourages dual-stack endpoints to utilize the IPv6 and NAT64 path to reach IPv4-only destinations.
-This operational pattern is useful for identifying IPv6-related issues and IPv4 dependencies at an earlier stage of the IPv6-mostly migration.
+This operational pattern is useful for identifying IPv6-related issues and IPv4 dependencies at an earlier stage of the IPv6-mostly transition.
 For that reason, administrators might find it beneficial to run DNS64 even if it is not strictly necessary, provided the above-mentioned drawbacks are addressed.
 </t>
 </section>
@@ -522,7 +523,7 @@ While IPv6-mostly deployments do not inherently resolve the IPv4 address exhaust
 </li>
 <li>
 <t>
-Reduced Dependency on DHCPv4: As more devices operate seamlessly in IPv6-only mode, the criticality of DHCPv4 service diminishes significantly. This allows operators to scale down DHCPv4 infrastructure or, in some cases, even operate it with less stringent Service Level Objectives (SLOs), optimizing costs and resource allocation.
+Reduced Dependency on DHCPv4: As more devices operate seamlessly in IPv6-only mode, the criticality of DHCPv4 service diminishes significantly. This allows operators to scale down DHCPv4 infrastructure or, in some cases, even operate it with less stringent Service Level Objectives, optimizing costs and resource allocation.
 </t>
 </li>
 <li>
@@ -542,7 +543,7 @@ However, it is important to recognize that most IPv4-only or dual-stack networks
 For these networks, transitioning to an IPv6-mostly architecture would simply require enabling NAT64 function on existing NAT44 devices.
 </t>
 <t>
-In a dual-stack network using private IPv4 addresses, flows originating from IPv6-only-capable endpoints to IPv4-only external destinations are usually translated by a NAT44 function.
+In a dual-stack network using private <xref target="RFC1918"/> or shared <xref target="RFC6598"/> IPv4 addresses, flows originating from IPv6-only-capable endpoints to IPv4-only external destinations are usually translated by a NAT44 function.
 Within an IPv6-mostly environment, this role is fulfilled by NAT64.
 Consequently, the overall load on the NAT infrastructure remains effectively unchanged, with NAT64 essentially replacing NAT44 for a subset of traffic flows.
 </t>
@@ -611,7 +612,7 @@ Improved Problem Visibility: User-selected fallback to dual-stack networks can m
 </li>
 <li>
 <t>
-Flexible, Incremental Transition: IPv6-mostly allows for gradual migration on a per-segment or even on per-device basis (see <xref target="incr"/> for more detail). Devices become IPv6-only only when deemed fully compatible with that mode.
+Flexible, Incremental Transition: IPv6-mostly allows for gradual transition on a per-segment or even on per-device basis (see <xref target="incr"/> for more detail). Devices become IPv6-only only when deemed fully compatible with that mode.
 </t>
 </li>
 </ul>
@@ -664,7 +665,7 @@ This process facilitates the identification of related issues and expedites issu
 </ul>
 
 <t>
-In some scenarios (see <xref target="nov6"/>) the administrator MAY keep a dual-stack network as a last resort fallback mechanism but SHOULD prevent users from connecting to it accidentally (e.g., it should be a hidden SSID with authentication enabled).
+In some scenarios (see <xref target="nov6"/>) the administrator may keep a dual-stack network as a last resort fallback mechanism but should prevent users from connecting to it accidentally (e.g., it should be a hidden SSID with authentication enabled).
 For recurring temporary networks, for instance deployed on regular events such as a conference, operators may consider changing the last resort fallback network SSID between each event to help prevent inadvertent or long-term use of legacy resources, preventing devices which have the fallback SSID saved in their configuration from reconnecting automatically during the next event.
 </t>
 </section>
@@ -688,7 +689,7 @@ Such systems become IPv6-only when Option 108 is activated on the DHCPv4 server 
 Before rollout, it is recommended to review the considerations in <xref target="ops"/> and to run a pilot to prevent issues such as ones described in <xref target="issues"/>. 
 </t>
 <t>
-The following rollout approach is RECOMMENDED:
+The following rollout approach is recommended:
 </t>
 <ul>
 <li>
@@ -715,7 +716,7 @@ Rollback Approach
 </name>
 <t>
 
-For quick rollback, the operator SHOULD start with a minimal Option 108 value (300 seconds, Section 3.4 of <xref target="RFC8925"/>) and possibly increase this value as the IPv6-mostly network proves reliable, reducing the likelihood of full-scale rollback.
+For quick rollback, the operator should start with a minimal Option 108 value (300 seconds, Section 3.4 of <xref target="RFC8925"/>) and possibly increase this value as the IPv6-mostly network proves reliable, reducing the likelihood of full-scale rollback.
 In most deployments, the load on DHCPv4 infrastructure caused by each endpoint restarting the DHCPv4 handshake every 300 seconds would be negligible.
 However, as the number of IPv6-only capable clients in the network increases, the default value of 300 seconds may become too low: even if each IPv6-only capable client sends only one DHCPDISCOVER every 300 seconds, the collective traffic can still create a substantial load on the DHCPv4 infrastructure. 
 Administrators are advised to monitor this load and adjust the Option 108 value as necessary.
@@ -1019,7 +1020,7 @@ Path MTU Discovery Issues: Potential disruptions in the PMTU discovery process.
 Certain layer 2 network devices (e.g., wireless access points, controllers) may enforce a policy where a host's network access is contingent upon successful DHCPv4 IPv4 address assignment or tied to results of DHCPv4 snooping.
 Consequently, hosts supporting Option 108 may experience network access denial or disconnection, as they are not assigned IPv4 addresses.
 
-To facilitate a smooth migration to IPv6-mostly, operators SHOULD ensure that their network access policies do not contain hard dependencies on the assignment of IPv4 addresses to hosts.
+To facilitate a smooth transition to IPv6-mostly, operators SHOULD ensure that their network access policies do not contain hard dependencies on the assignment of IPv4 addresses to hosts.
 </t>
 </section>
 
@@ -1241,7 +1242,7 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <section anchor="appendix" numbered="false">
 <name>Appendix. DHCPv4 Option 108 and CLAT Configurability</name>
 <t>
-This table shows how different operating systems allow to configure DHCP Option 108 and CLAT at the time of writing (December 2026).
+This table shows how different operating systems supporting both DHCP Option 108 and CLAT allow to configure them at the time of writing (December 2026).
 It should be noted, these settings can change quickly, meaning this information might become outdated soon.
 </t>
 <table anchor="table_opt108_clat">
@@ -1292,7 +1293,7 @@ It should be noted, these settings can change quickly, meaning this information 
 <section anchor="Acknowledgements" numbered="false">
 <name>Acknowledgements</name>
 <t>
-Thanks to Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
+Thanks to Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
 </t>
 </section>
 
