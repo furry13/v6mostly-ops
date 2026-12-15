@@ -942,7 +942,7 @@ In such networks, the administrator SHOULD configure the link-local addresses of
 <t>
 As the basic IPv6 header is 20 bytes longer than the IPv4 header, translating from IPv4 to IPv6 can result in packets exceeding the path MTU on the IPv6 side.
 In such a case NAT64 creates IPv6 packets with the Fragment Header (see Section 4 of <xref target="RFC7915"/> for more details).
-As per  <xref target="RFC7915"/>, if the IPv4 sender does not set the DF bit, by default the translator fragments IPv4 packets so that they fit in 1280-byte IPv6 packets. It means that all IPv4 packets larger than 1260 bytes without the DF bit set are fragmented (or dropped if the DF bit is set).
+As per  <xref target="RFC7915"/>, if the IPv4 sender does not set the DF bit, by default the translator fragments IPv4 packets so that they fit in 1280-byte IPv6 packets. It means that all IPv4 packets larger than 1260 bytes are either fragmented (if the DF bit is not set) or dropped (if the DF bit is set).
 While the translator is expected to send an ICMPv4 "Fragmentation Needed" error message back to the host when dropping such packets (see Section 4.1 of <xref target="RFC7915"/>),
 generating ICMP messages is often rate-limited and, therefore, cannot be considered reliable.
 </t>
