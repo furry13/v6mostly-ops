@@ -326,7 +326,7 @@ Management Integration: Integration of NAT64 device support within network manag
 </li>
 <li>
 <t>
-Capacity planning complexity: When deploying separate devices for NAT64, the operator needs to forecast how many sessions will move from NAT44 to NAT64 during the IPv6-mostly migration. The operator needs also predict how many sessions each type of NAT will handle in the near future. If the NAT64 and NAT44 devices are combined, the NAT devices only need to be scaled to the total number of sessions going to IPv4-only destinations.
+Capacity planning complexity: When deploying separate devices for NAT64, the operator needs to forecast how many sessions will move from NAT44 to NAT64 during the IPv6-mostly transition. The operator needs also predict how many sessions each type of NAT will handle in the near future. If the NAT64 and NAT44 devices are combined, the NAT devices only need to be scaled to the total number of sessions going to IPv4-only destinations.
 </t>
 </li>
 <li>
@@ -490,7 +490,7 @@ IPv6-only devices without CLAT (unless those endpoints are guaranteed never to n
 <t>
   On the other hand, using DNS64 bypasses CLAT for IPv6-capable applications communicating with IPv4-only destinations, making the communication slightly more efficient.
 Additionally, it encourages dual-stack endpoints to utilize the IPv6 and NAT64 path to reach IPv4-only destinations.
-This operational pattern is useful for identifying IPv6-related issues and IPv4 dependencies at an earlier stage of the IPv6-mostly migration.
+This operational pattern is useful for identifying IPv6-related issues and IPv4 dependencies at an earlier stage of the IPv6-mostly transition.
 For that reason, administrators might find it beneficial to run DNS64 even if it is not strictly necessary, provided the above-mentioned drawbacks are addressed.
 </t>
 </section>
@@ -612,7 +612,7 @@ Improved Problem Visibility: User-selected fallback to dual-stack networks can m
 </li>
 <li>
 <t>
-Flexible, Incremental Transition: IPv6-mostly allows for gradual migration on a per-segment or even on per-device basis (see <xref target="incr"/> for more detail). Devices become IPv6-only only when deemed fully compatible with that mode.
+Flexible, Incremental Transition: IPv6-mostly allows for gradual transition on a per-segment or even on per-device basis (see <xref target="incr"/> for more detail). Devices become IPv6-only only when deemed fully compatible with that mode.
 </t>
 </li>
 </ul>
@@ -1020,7 +1020,7 @@ Path MTU Discovery Issues: Potential disruptions in the PMTU discovery process.
 Certain layer 2 network devices (e.g., wireless access points, controllers) may enforce a policy where a host's network access is contingent upon successful DHCPv4 IPv4 address assignment or tied to results of DHCPv4 snooping.
 Consequently, hosts supporting Option 108 may experience network access denial or disconnection, as they are not assigned IPv4 addresses.
 
-To facilitate a smooth migration to IPv6-mostly, operators SHOULD ensure that their network access policies do not contain hard dependencies on the assignment of IPv4 addresses to hosts.
+To facilitate a smooth transition to IPv6-mostly, operators SHOULD ensure that their network access policies do not contain hard dependencies on the assignment of IPv4 addresses to hosts.
 </t>
 </section>
 
