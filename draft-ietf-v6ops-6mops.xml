@@ -279,7 +279,7 @@ Dynamic Access Control List (ACL) via Remote Authentication Dial In User Service
       </li>
     <li>
       <t>
-Filtering the IPv4 EtherType (0x0800): Some hardware platforms may allow for low level filtering of EtherType 0x0800 preventing IPv4 from passing into or out of a given switchport. 
+Filtering the IPv4 EtherType (0x0800): Some hardware platforms may allow for low level filtering of EtherType 0x0800 preventing IPv4 from passing into or out of a given switchport. To reduce unnessesary ARP traffic, filtering the IPv4 EtherType can be combined with filtering the ARP EtherType (0x0806).
       </t>
     </li>
   </ul>
