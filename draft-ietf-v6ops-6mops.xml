@@ -519,7 +519,7 @@ The IPv6-mostly approach, however, offers a mechanism to reduce the IPv4 address
 <li>
 <t>
 Controlled and incremental phase-out of IPv4: IPv6-mostly allows for the controlled phase out of IPv4 from many endpoints, streamlining operations and improving overall network reliability at a measured and operator-controlled pace.
-While IPv6-mostly deployments do not inherently resolve the IPv4 address exhaustion issue (as previously noted), the approach effectively paves the way toward IPv6-only networks.
+While IPv6-mostly deployments do not eliminate IPv4 address exhaustion, they mitigate it by reducing IPv4 address usage (see <xref target="save_v4"/>), and the approach effectively paves the way toward IPv6-only networks.
 </t>
 </li>
 <li>
@@ -1137,7 +1137,7 @@ implement on-path attacks by intercepting traffic to the rogue prefix.
 </li>
 </ul>
 <t>
-To counteract this attack vector, the operator SHOULD configure  the first-hop routers to include PREF64 information in Router Advertisements as per <xref target="RFC8781"/> and ensure that Layer 2 security measures such as RA-Guard (<xref target="RFC6105"/>) are in place.
+To counteract this attack vector, the operator SHOULD, whenever feasible, configure the first-hop routers to include PREF64 information in Router Advertisements as per <xref target="RFC8781"/> and ensure that Layer 2 security measures such as RA-Guard (<xref target="RFC6105"/>) are in place.
 Section 7 of <xref target="RFC8781"/> discusses this topic in more detail.
 Additionally, <xref target="I-D.ietf-v6ops-claton"/> discusses security implications of enabling CLAT if native IPv4 connectivity is available and recommends disabling CLAT in that case (this scenario may arise if a CLAT-enabled device doesn't support Option 108 and is connected to an IPv6-mostly network).
 </t>
