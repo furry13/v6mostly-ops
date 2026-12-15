@@ -544,7 +544,8 @@ For these networks, transitioning to an IPv6-mostly architecture would simply re
 <t>
 In a dual-stack network using private <xref target="RFC1918"/> or shared <xref target="RFC6598"/> IPv4 addresses, flows originating from IPv6-only-capable endpoints to IPv4-only external destinations are usually translated by a NAT44 function.
 Within an IPv6-mostly environment, this role is fulfilled by NAT64.
-Consequently, the overall load on the NAT infrastructure remains effectively unchanged, with NAT64 essentially replacing NAT44 for a subset of traffic flows.
+Consequently, the overall load on the NAT infrastructure remains effectively unchanged in most cases, with NAT64 essentially replacing NAT44 for a subset of traffic flows.
+(The actual performance impact of enabling NAT64 is implementation-dependent; there have been reports of suboptimal NAT64 implementations causing noticeable performance degradation. Operators should verify the behavior and performance characteristics of their NAT infrastructure.)
 </t>
 <t>
 It is also worth emphasizing that NAT64 is employed solely for facilitating access to IPv4-only resources.
