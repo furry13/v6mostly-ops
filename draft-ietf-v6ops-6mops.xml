@@ -218,7 +218,7 @@ Upon connecting to an IPv6-mostly network, an endpoint configures its IP stack b
     <ul>
       <li>
         <t>
-IPv4-only endpoint: acquires an IPv4 address through DHCP4.
+IPv4-only endpoint: acquires an IPv4 address through DHCPv4.
         </t>
       </li>
       <li>
@@ -341,6 +341,7 @@ The network architecture also influences the decision to deploy dedicated device
 NAT44, for instance, is typically implemented at the network perimeter (Internet edge). 
 However, if internal services are not fully IPv6-enabled, NAT64 is required for IPv6-only endpoints to access both internal and external IPv4 destinations.
 In such a case it might be beneficial to deploy NAT64 functions closer to the endpoints, instead of the network Internet edge, in order to simplify routing and firewall rules, as well as reduce latency.      
+Where NAT64 functions are deployed at more than one place in the network, the routing of the NAT64 prefix (or of more-specific  subprefixes of it (Section 5 of <xref target="RFC8781"/>) and of each NAT64 IPv4 address pool needs to ensure that all packets of a flow, in both directions, traverse the same translator (Section 1.3of <xref target="RFC7915"/>).
 </t>
 
 <section>
@@ -380,7 +381,7 @@ Therefore, the NAT64 SHOULD be configured so, whenever possible, the same extern
 </t>
 </section>
 
-<section>
+<section anchor="nat64_pref_wkp">
 <name>NAT64 Prefix Considerations</name>
 <t>
 Operators can use either the Well-Known NAT64 Prefix (64:ff9b::/96, WKP) <xref target="RFC6052"/>, or they can choose a Network-Specific Prefix (NSP),  either from their own address space or from the Local-Use IPv4/IPv6 Translation Prefix (64:ff9b:1::/48, LUP, <xref target="RFC8215"/>).
@@ -431,7 +432,7 @@ Option 108 without CLAT MAY be enabled if the administrator aims to identify IPv
     <name>Signalling NAT64 Prefix to Hosts</name>
     <t>
 Hosts running 464XLAT, translating IPv4 address literal to IPv6 literals (Section 7.1 of <xref target="RFC8305"/>) or performing local DNS64 functions need to discover the NAT64 prefix.
-The operators SHOULD configure the first-hop routers to include PREF64 information in Router Advertisements per <xref target="RFC8781"/> even if the network provides DNS64 (so hosts can use DNS64-based prefix discovery, <xref target="RFC7050"/>).
+The operators SHOULD configure the first-hop routers to include PREF64 information in Router Advertisements per <xref target="RFC8781"/> even if the network also provides DNS64 for hosts can only use DNS64-based prefix discovery, <xref target="RFC7050"/>.
 
 <xref target="RFC9872"/> discusses this recommendation in more detail.
 
@@ -518,7 +519,7 @@ The IPv6-mostly approach, however, offers a mechanism to reduce the IPv4 address
 <li>
 <t>
 Controlled and incremental phase-out of IPv4: IPv6-mostly allows for the controlled phase out of IPv4 from many endpoints, streamlining operations and improving overall network reliability at a measured and operator-controlled pace.
-While IPv6-mostly deployments do not inherently resolve the IPv4 address exhaustion issue (as previously noted), the approach effectively paves the way toward IPv6-only networks.
+While IPv6-mostly deployments do not eliminate IPv4 address exhaustion, they mitigate it by reducing IPv4 address usage (see <xref target="save_v4"/>), and the approach effectively paves the way toward IPv6-only networks.
 </t>
 </li>
 <li>
@@ -1136,12 +1137,16 @@ implement on-path attacks by intercepting traffic to the rogue prefix.
 </li>
 </ul>
 <t>
-To counteract this attack vector, the operator SHOULD configure  the first-hop routers to include PREF64 information in Router Advertisements as per <xref target="RFC8781"/> and ensure that Layer 2 security measures such as RA-Guard (<xref target="RFC6105"/>) are in place.
+To counteract this attack vector, the operator SHOULD, whenever feasible, configure the first-hop routers to include PREF64 information in Router Advertisements as per <xref target="RFC8781"/> and ensure that Layer 2 security measures such as RA-Guard (<xref target="RFC6105"/>) are in place.
 Section 7 of <xref target="RFC8781"/> discusses this topic in more detail.
 Additionally, <xref target="I-D.ietf-v6ops-claton"/> discusses security implications of enabling CLAT if native IPv4 connectivity is available and recommends disabling CLAT in that case (this scenario may arise if a CLAT-enabled device doesn't support Option 108 and is connected to an IPv6-mostly network).
 </t>
 <t>
 Security considerations of using DHCPv4 Option 108 are documented in Section 6 of <xref target="RFC8925"/>.
+</t>
+<t>
+<xref target="nat64_pref_wkp"/> discusses the use of the WKP for <xref target="RFC1918"/> and <xref target="RFC6598"/> IPv4 addresses.
+The security implications of using the WKP for those non-global IPv4 addresses are dsicussed in Section 5 of <xref target="I-D.ietf-v6ops-nat64-wkp-1918"/>.
 </t>
 <t>
 <xref target="frag"/> discusses scenarios where operators may need to permit fragmented IPv6 packets, which introduces the risk of fragmentation-based attacks.
@@ -1187,6 +1192,7 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.6877.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7045.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7050.xml"/>
+<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7915.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8200.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8106.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8174.xml"/>
@@ -1222,7 +1228,6 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7597.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7755.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7756.xml"/>
-<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7915.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8201.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8215.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8273.xml"/>
@@ -1297,7 +1302,7 @@ It should be noted, these settings can change quickly, meaning this information 
 <section anchor="Acknowledgements" numbered="false">
 <name>Acknowledgements</name>
 <t>
-Thanks to Mike Bishop, Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
+Thanks to Mike Bishop, Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Ketan Talaulikar, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
 </t>
 </section>
 
