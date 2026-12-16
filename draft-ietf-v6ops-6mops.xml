@@ -218,7 +218,7 @@ Upon connecting to an IPv6-mostly network, an endpoint configures its IP stack b
     <ul>
       <li>
         <t>
-IPv4-only endpoint: acquires an IPv4 address through DHCP4.
+IPv4-only endpoint: acquires an IPv4 address through DHCPv4.
         </t>
       </li>
       <li>
@@ -381,7 +381,7 @@ Therefore, the NAT64 SHOULD be configured so, whenever possible, the same extern
 </t>
 </section>
 
-<section>
+<section anchor="nat64_pref_wkp">
 <name>NAT64 Prefix Considerations</name>
 <t>
 Operators can use either the Well-Known NAT64 Prefix (64:ff9b::/96, WKP) <xref target="RFC6052"/>, or they can choose a Network-Specific Prefix (NSP),  either from their own address space or from the Local-Use IPv4/IPv6 Translation Prefix (64:ff9b:1::/48, LUP, <xref target="RFC8215"/>).
@@ -1145,6 +1145,10 @@ Additionally, <xref target="I-D.ietf-v6ops-claton"/> discusses security implicat
 Security considerations of using DHCPv4 Option 108 are documented in Section 6 of <xref target="RFC8925"/>.
 </t>
 <t>
+<xref target="nat64_pref_wkp"/> discusses the use of the WKP for <xref target="RFC1918"/> and <xref target="RFC6598"/> IPv4 addresses.
+The security implications of using the WKP for those non-global IPv4 addresses are dsicussed in Section 5 of <xref target="I-D.ietf-v6ops-nat64-wkp-1918"/>.
+</t>
+<t>
 <xref target="frag"/> discusses scenarios where operators may need to permit fragmented IPv6 packets, which introduces the risk of fragmentation-based attacks.
 While transitioning to IPv6-mostly requires enabling fragmented traffic under the same conditions as dual-stack (e.g., both require allowing fragmented packets to and from DNS and RADIUS servers), operators must remain aware of these security risks.
 <xref target="RFC8900"/> provides a more detailed discussion of fragmentation and its associated security considerations.
@@ -1188,6 +1192,7 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.6877.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7045.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7050.xml"/>
+<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7915.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8200.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8106.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8174.xml"/>
@@ -1223,7 +1228,6 @@ Consequently, as more traffic moves to IPv6, a larger portion of the network's d
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7597.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7755.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7756.xml"/>
-<xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.7915.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8201.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8215.xml"/>
 <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8273.xml"/>
