@@ -13,10 +13,10 @@
 <!-- If further character entities are required then they should be added to the DOCTYPE above.
      Use of an external entity file is not recommended. -->
 
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="info" docName="draft-ietf-v6ops-6mops-15" ipr="trust200902" obsoletes="" submissionType="IETF" xml:lang="en" version="3">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="info" docName="draft-ietf-v6ops-6mops-16" ipr="trust200902" obsoletes="" submissionType="IETF" xml:lang="en" version="3">
   <front>
     <title abbrev="6mops">IPv6-mostly Networks: Deployment and Operations Considerations</title>
-    <seriesInfo name="Internet-Draft" value="draft-ietf-v6ops-6mops-15"/>
+    <seriesInfo name="Internet-Draft" value="draft-ietf-v6ops-6mops-16"/>
     <author fullname="Nick Buraglio" initials="N" surname="Buraglio">
       <organization>Energy Sciences Network</organization>
       <address>
@@ -149,7 +149,7 @@ In addition, the document makes use of the following terms:
 CLAT: a customer-side translator (CLAT) as specified in <xref target="RFC6877"/>.
 </t>
 <t>
-DHCPv4: DHCP <xref target="RFC2131"/>.
+DHCPv4: Dynamic Host Configuration Protocol, DHCP, <xref target="RFC2131"/>.
 </t>
     <t>
 Endpoint: A device connected to a network and considered a host from the operator's perspective. 
@@ -261,7 +261,7 @@ One effective way to restrict IPv4 addresses solely to devices that require them
 As many modern IPv6-only-capable devices support Option 108 in their DHCPv4 clients, enabling Option 108 on the server side would allow those devices to cease requesting IPv4 addresses.
     </t>
     <t>
-Certain endpoints, such as resource-constrained embedded systems, may operate in IPv6-only mode without specific adjustments, but often lack Option 108 support. In this case  administrators may need alternative methods to prevent IPv4 address assignment.
+Certain endpoints, such as resource-constrained embedded systems, may operate in IPv6-only mode without specific adjustments, but often lack Option 108 support. In this case an administrator may need alternative methods to prevent IPv4 address assignment.
 
 One approach is to block IPv4 traffic at the network attachment level (such as a switchport or wireless access point). This could involve methods like:
     </t>
@@ -408,7 +408,7 @@ However, utilizing an NSP or the Local-Use prefix will typically prevent the use
   <section anchor="v4only">
     <name>464XLAT</name>
     <t>
-      Unless the usage of IPv4-only network sockets is prohibited or mitigated (e.g., by implementing translation mechanisms such as BIH <xref target="RFC6535"/>) in the Operating System (OS), enabling CLAT on endpoints is essential for seamless operation of IPv4-only applications in IPv6-only environments.
+      Unless the usage of IPv4-only network sockets is prohibited or mitigated (e.g., by implementing translation mechanisms such as Bump-in-the-Host <xref target="RFC6535"/>) in the Operating System (OS), enabling CLAT on endpoints is essential for seamless operation of IPv4-only applications in IPv6-only environments.
       CLAT provides an IPv4 address and IPv4 default route, ensuring functionality even without assignment of an IPv4 address by the network. Without CLAT or a similar compatibility layer inside the OS, IPv4-only applications would fail, negatively impacting user experience and increasing support overhead.
     </t>
     <t>
@@ -1302,7 +1302,7 @@ It should be noted, these settings can change quickly, meaning this information 
 <section anchor="Acknowledgements" numbered="false">
 <name>Acknowledgements</name>
 <t>
-Thanks to Mike Bishop, Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Ketan Talaulikar, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
+Thanks to Mike Bishop, Mohamed Boucadair, Brian Carpenter, Stuart Cheshire, Tim Chown, Joe Clarke, Lorenzo Colitti, Tom Costello, Jeremy Duncan, Gorry Fairhurst, David Farmer, Sorah Fukumori, Goetz Goerisch, Tatuya Jinmei, Benjamin Kaduk, Warren Kumari, Eliot Lear, Jordi Palet, Tom Petch, Pete Resnick, Michael Richardson, Scott Rose, Ketan Talaulikar, Philipp Tiesel, Arie Vayner, Éric Vyncke, Magnus Westerlund, XiPeng Xiao, Peter Yee and Matsuzaki Yoshinobu for the discussions, the feedback, and all contribution.
 </t>
 </section>
 
